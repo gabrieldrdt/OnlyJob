@@ -23,6 +23,9 @@ app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
 // Routes
+app.use('/login', limiter);
+app.use('/register', limiter);
+app.use('/profile', limiter);
 app.use('/', userRoutes);
 
 // 404
@@ -41,6 +44,3 @@ app.listen(PORT, () => {
 
 });
 
-app.use('/login', limiter);
-app.use('/register', limiter);
-app.use('/profile', limiter);
